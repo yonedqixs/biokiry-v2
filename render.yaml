@@ -20,7 +20,7 @@
       - key: SUPERADMIN_NAME
         value: "Superadmin"
       - key: SUPERADMIN_PASSWORD
-        sync: false
+        value: "kstubiokiry1802"
       - key: SESSION_LIFETIME_HOURS
         value: "24"
       - key: FACE_DISTANCE_THRESHOLD
@@ -32,7 +32,7 @@
       - key: DESKTOP_AUTH_TTL_SECONDS
         value: "180"
       - key: BIOKIRY_EXE_URL
-        sync: false
+        sync: "https://github.com/yonedqixs/biokiry-v2/releases/download/v1/BioKiry.exe"
 
 databases:
   - name: kstubiokiry-db
