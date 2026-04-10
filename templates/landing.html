@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BioKiry — Биометрическая система контроля доступа</title>
+    <meta name="description" content="BioKiry — современная биометрическая система контроля и управления доступом для образовательных учреждений. Распознавание лиц, контроль доступа, журнал посещений.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<!-- ════════════ Navbar ════════════ -->
+<nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-brand">
+        <img src="{{ url_for('static', filename='BioKirylogo.png') }}" alt="BioKiry">
+        <span class="nav-brand-text">BioKiry</span>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about">О системе</a></li>
+        <li><a href="#clients">Клиенты</a></li>
+        <li><a href="#advantages">Преимущества</a></li>
+        <li><a href="#contact">Контакты</a></li>
+        <li><a href="/clients/kstu" class="nav-cta">Панель КСТУ</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Меню">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="nav-overlay">
+    <button class="nav-close" id="nav-close">&times;</button>
+    <a href="#about" class="mobile-link">О системе</a>
+    <a href="#clients" class="mobile-link">Клиенты</a>
+    <a href="#advantages" class="mobile-link">Преимущества</a>
+    <a href="#contact" class="mobile-link">Контакты</a>
+    <a href="/clients/kstu" class="mobile-link">Панель КСТУ</a>
+</div>
+
+<!-- ════════════ Hero ════════════ -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Биометрическая система нового поколения
+        </div>
+        <h1>
+            Контроль доступа<br>
+            с <span class="gradient-text">BioKiry</span>
+        </h1>
+        <p class="hero-desc">
+            Современная СКУД с распознаванием лиц для образовательных учреждений.
+            Замените пропуска на безопасную биометрическую идентификацию.
+        </p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Начать сотрудничество</a>
+            <a href="#about" class="btn btn-secondary">Узнать больше</a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ About ════════════ -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">О продукте</span>
+            <h2 class="section-title">Что умеет BioKiry?</h2>
+            <p class="section-desc">Комплексное решение для автоматизации контроля доступа и учёта посещаемости</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <div class="about-icon">👤</div>
+                <h3>Распознавание лиц</h3>
+                <p>Идентификация пользователей по биометрии лица с использованием нейросетей. Точность распознавания выше 99% при корректном освещении. Базовый антиспуфинг для защиты от подделок.</p>
+            </div>
+            <div class="about-card reveal">
+                <div class="about-icon">🔐</div>
+                <h3>Контроль доступа</h3>
+                <p>Разграничение прав на три уровня: студент, преподаватель и администратор. Мгновенная проверка при входе. Блокировка неавторизованных пользователей.</p>
+            </div>
+            <div class="about-card reveal">
+                <div class="about-icon">📊</div>
+                <h3>Журнал посещений</h3>
+                <p>Автоматическая фиксация всех входов и выходов с точным временем. Фильтрация по дате и пользователям. Экспорт данных в CSV для аналитики.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ Clients ════════════ -->
+<section class="clients" id="clients">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Наши клиенты</span>
+            <h2 class="section-title">Уже работает в КСТУ</h2>
+            <p class="section-desc">Первый клиент системы BioKiry — Карагандинский технический университет</p>
+        </div>
+        <div class="client-showcase reveal">
+            <div class="client-info">
+                <div class="client-name">Карагандинский Технический Университет</div>
+                <h3 class="client-title">Внедрение BioKiry в учебном процессе</h3>
+                <p class="client-desc">
+                    Система установлена на входе главного корпуса КСТУ.
+                    Студенты и преподаватели проходят идентификацию по лицу,
+                    что позволяет автоматически вести учёт посещаемости
+                    и обеспечивать безопасность территории.
+                </p>
+                <div class="client-stats">
+                    <div class="client-stat">
+                        <div class="client-stat-value">500+</div>
+                        <div class="client-stat-label">Пользователей</div>
+                    </div>
+                    <div class="client-stat">
+                        <div class="client-stat-value">&lt;2с</div>
+                        <div class="client-stat-label">Время проверки</div>
+                    </div>
+                    <div class="client-stat">
+                        <div class="client-stat-value">24/7</div>
+                        <div class="client-stat-label">Доступность</div>
+                    </div>
+                </div>
+            </div>
+            <div class="client-visual">
+                <ul class="client-features">
+                    <li>
+                        <span class="feat-icon">📸</span>
+                        <span>Камера на входе захватывает изображение</span>
+                    </li>
+                    <li>
+                        <span class="feat-icon">🧠</span>
+                        <span>Нейросеть сравнивает лицо с базой данных</span>
+                    </li>
+                    <li>
+                        <span class="feat-icon">✅</span>
+                        <span>Мгновенное решение: доступ разрешён или запрещён</span>
+                    </li>
+                    <li>
+                        <span class="feat-icon">📝</span>
+                        <span>Событие фиксируется в журнале посещений</span>
+                    </li>
+                    <li>
+                        <span class="feat-icon">🖥️</span>
+                        <span>Администратор видит все данные в панели управления</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ Advantages ════════════ -->
+<section class="advantages" id="advantages">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Преимущества</span>
+            <h2 class="section-title">Почему BioKiry?</h2>
+            <p class="section-desc">Ключевые преимущества биометрической системы перед традиционными пропусками</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card reveal">
+                <div class="advantage-icon">🚫</div>
+                <h3>Без пропусков</h3>
+                <p>Забудьте о потерянных и забытых картах. Ваше лицо — ваш пропуск. Невозможно потерять или передать другому.</p>
+            </div>
+            <div class="advantage-card reveal">
+                <div class="advantage-icon">⚡</div>
+                <h3>Высокая скорость</h3>
+                <p>Идентификация занимает менее 2 секунд. Нет очередей на входе. Проходите без остановки.</p>
+            </div>
+            <div class="advantage-card reveal">
+                <div class="advantage-icon">🛡️</div>
+                <h3>Безопасность</h3>
+                <p>HTTPS шифрование, защита от SQL-инъекций, разграничение прав. Антиспуфинг от использования фотографий.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ Contact / Lead Form ════════════ -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Сотрудничество</span>
+            <h2 class="section-title">Подключите вашу организацию</h2>
+            <p class="section-desc">Оставьте заявку, и мы свяжемся с вами для обсуждения внедрения</p>
+        </div>
+        <div class="contact-wrapper reveal">
+            <div class="contact-info">
+                <h3>Готовы к внедрению?</h3>
+                <p>
+                    Расскажите о вашей организации, и наша команда подготовит
+                    индивидуальное предложение. Установка и настройка системы
+                    занимает от 3 рабочих дней.
+                </p>
+                <div class="contact-perks">
+                    <div class="contact-perk">
+                        <span class="contact-perk-icon">🏫</span>
+                        <span>Подходит для вузов, школ и колледжей</span>
+                    </div>
+                    <div class="contact-perk">
+                        <span class="contact-perk-icon">🔧</span>
+                        <span>Установка и обучение персонала включены</span>
+                    </div>
+                    <div class="contact-perk">
+                        <span class="contact-perk-icon">📞</span>
+                        <span>Техническая поддержка 24/7</span>
+                    </div>
+                    <div class="contact-perk">
+                        <span class="contact-perk-icon">📈</span>
+                        <span>Аналитика посещаемости в подарок</span>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-card">
+                <form id="lead-form">
+                    <div class="form-group">
+                        <label for="lead-org">Организация</label>
+                        <input type="text" id="lead-org" placeholder="Название учебного заведения" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-email">Email</label>
+                        <input type="email" id="lead-email" placeholder="contact@university.kz" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lead-message">Сообщение</label>
+                        <textarea id="lead-message" placeholder="Расскажите о вашей организации и задачах..." rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit" id="lead-submit">Отправить заявку</button>
+                    <div class="form-status" id="lead-status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ Footer ════════════ -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 <a href="#">BioKiry</a> — Биометрическая система контроля доступа. Все права защищены.</p>
+    </div>
+</footer>
+
+<script>
+/* ═════════ Navbar scroll effect ═════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ═════════ Mobile menu ═════════ */
+const hamburger = document.getElementById('nav-hamburger');
+const overlay = document.getElementById('nav-overlay');
+const closeBtn = document.getElementById('nav-close');
+
+hamburger.addEventListener('click', () => overlay.classList.add('active'));
+closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => overlay.classList.remove('active'));
+});
+
+/* ═════════ Scroll reveal ═════════ */
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+revealElements.forEach(el => observer.observe(el));
+
+/* ═════════ Lead form ═════════ */
+const leadForm = document.getElementById('lead-form');
+const leadStatus = document.getElementById('lead-status');
+const leadSubmit = document.getElementById('lead-submit');
+
+leadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const org = document.getElementById('lead-org').value.trim();
+    const email = document.getElementById('lead-email').value.trim();
+    const message = document.getElementById('lead-message').value.trim();
+
+    if (!org || !email || !message) {
+        leadStatus.textContent = 'Заполните все поля.';
+        leadStatus.className = 'form-status error';
+        return;
+    }
+
+    leadSubmit.disabled = true;
+    leadStatus.textContent = 'Отправка...';
+    leadStatus.className = 'form-status';
+
+    try {
+        const response = await fetch('/leads', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ organization: org, email, message }),
+        });
+        const data = await response.json();
+
+        if (data.status === 'LEAD_SAVED') {
+            leadStatus.textContent = '✅ Заявка отправлена! Мы свяжемся с вами.';
+            leadStatus.className = 'form-status success';
+            leadForm.reset();
+        } else {
+            leadStatus.textContent = data.message || 'Ошибка отправки.';
+            leadStatus.className = 'form-status error';
+        }
+    } catch {
+        leadStatus.textContent = 'Ошибка соединения с сервером.';
+        leadStatus.className = 'form-status error';
+    } finally {
+        leadSubmit.disabled = false;
+    }
+});
+</script>
+
+</body>
+</html>

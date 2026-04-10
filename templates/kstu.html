@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BioKiry | КСТУ — Панель управления</title>
+    <meta name="description" content="Панель управления биометрической системой BioKiry для Карагандинского Технического Университета">
+    <link rel="stylesheet" href="{{ url_for('static', filename='kstu.css') }}">
+</head>
+<body>
+
+<!-- ════════════ Mobile Topbar ════════════ -->
+<div class="topbar-mobile">
+    <button class="hamburger" id="sidebar-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+    </button>
+    <span style="font-weight:700;font-size:16px;background:linear-gradient(135deg,#38bdf8,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">BioKiry КСТУ</span>
+    <span></span>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-layout">
+
+<!-- ════════════ Sidebar ════════════ -->
+<aside class="sidebar" id="sidebar">
+    <a href="/" class="sidebar-brand">
+        <img src="{{ url_for('static', filename='BioKirylogo.png') }}" alt="BioKiry">
+        <div>
+            <span class="sidebar-brand-text">BioKiry</span>
+            <small>Панель КСТУ</small>
+        </div>
+    </a>
+
+    <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="auth">
+            <span class="nav-icon">🔐</span> Авторизация
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-item locked" data-page="dashboard">
+            <span class="nav-icon">📊</span> Дашборд
+        </div>
+        <div class="nav-item locked" data-page="users">
+            <span class="nav-icon">👥</span> Пользователи
+        </div>
+        <div class="nav-item locked" data-page="add-user">
+            <span class="nav-icon">📷</span> Добавить пользователя
+        </div>
+        <div class="nav-item locked" data-page="logs">
+            <span class="nav-icon">📋</span> Журнал посещений
+        </div>
+        <div class="nav-item locked" data-page="download">
+            <span class="nav-icon">⬇️</span> BioKiry.exe
+        </div>
+    </nav>
+
+    <div class="sidebar-footer" id="sidebar-footer" style="display:none;">
+        <div class="sidebar-user">
+            <div class="sidebar-user-avatar" id="user-avatar">?</div>
+            <div>
+                <div class="sidebar-user-name" id="user-display-name">—</div>
+                <div class="sidebar-user-role" id="user-display-role">—</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<!-- ════════════ Main Content ════════════ -->
+<main class="main-content" id="main-content">
+
+    <!-- ════ Auth Page ════ -->
+    <div class="page-section active" id="page-auth">
+        <div class="auth-section">
+            <div class="card auth-card">
+                <img src="{{ url_for('static', filename='BioKirylogo.png') }}" alt="BioKiry" class="auth-logo">
+                <h2>Вход в систему</h2>
+                <p class="auth-sub">Введите ИИН для авторизации</p>
+
+                <div class="form-group" style="text-align:left">
+                    <label for="iin-input">ИИН (12 цифр)</label>
+                    <input id="iin-input" type="text" maxlength="12" placeholder="Введите ИИН" autocomplete="off">
+                </div>
+
+                <div class="btn-group" style="margin-top:16px">
+                    <button id="desktop-auth-btn" class="btn btn-primary" style="flex:1;justify-content:center">
+                        🖥️ Войти через BioKiry.exe
+                    </button>
+                </div>
+
+                <div class="auth-divider">или</div>
+
+                <div class="form-group" style="text-align:left">
+                    <label for="password-input-auth">Пароль (только суперадмин)</label>
+                    <input id="password-input-auth" type="password" placeholder="Пароль суперадмина">
+                </div>
+
+                <div class="btn-group" style="margin-top:12px">
+                    <button id="superadmin-login-btn" class="btn btn-secondary" style="flex:1;justify-content:center">
+                        🔑 Войти по паролю
+                    </button>
+                </div>
+
+                <div id="auth-status" class="status-msg info" style="margin-top:20px">
+                    Вход не выполнен.
+                </div>
+                <p id="desktop-help" class="hidden" style="color:var(--text-muted);font-size:12px;margin-top:8px;">
+                    Если BioKiry.exe не открылся — установите протокол biokiry:// и повторите.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ Dashboard Page ════ -->
+    <div class="page-section" id="page-dashboard">
+        <h1 class="page-title">Дашборд</h1>
+        <p class="page-subtitle">Общая сводка по системе</p>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-users">—</div>
+                <div class="stat-label">Пользователей</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-logs-today">—</div>
+                <div class="stat-label">Событий сегодня</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-entries">—</div>
+                <div class="stat-label">Входов сегодня</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-exits">—</div>
+                <div class="stat-label">Выходов сегодня</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">📋 Последние события</div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ИИН</th><th>ФИО</th><th>Действие</th><th>Время</th></tr>
+                    </thead>
+                    <tbody id="dash-logs-body">
+                        <tr><td colspan="4" style="color:var(--text-muted)">Загрузка...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ Users Page ════ -->
+    <div class="page-section" id="page-users">
+        <h1 class="page-title">Пользователи</h1>
+        <p class="page-subtitle">Список зарегистрированных пользователей</p>
+
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+                <div class="card-title" style="margin-bottom:0">👥 Все пользователи</div>
+                <div class="btn-group">
+                    <button id="refresh-users-btn" class="btn btn-secondary btn-sm">🔄 Обновить</button>
+                </div>
+            </div>
+
+            <div class="filters-row">
+                <div class="form-group">
+                    <label for="users-search">Поиск</label>
+                    <input id="users-search" type="text" placeholder="Поиск по ФИО или ИИН...">
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>ИИН</th><th>ФИО</th><th>Роль</th><th>Создан</th><th id="th-actions" class="hidden">Действия</th></tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <tr><td colspan="6" style="color:var(--text-muted)">Нет данных</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ Add User Page ════ -->
+    <div class="page-section" id="page-add-user">
+        <h1 class="page-title">Добавить пользователя</h1>
+        <p class="page-subtitle">Загрузите фото для регистрации нового пользователя</p>
+
+        <div class="card">
+            <div class="card-title">📷 Загрузка по фото</div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+                Имя файла строго в формате: <code style="background:rgba(56,189,248,0.1);padding:2px 6px;border-radius:4px;color:var(--blue)">ИИН_ФИО.jpg</code>
+            </p>
+
+            <form id="add-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="photo-input">Фото пользователя</label>
+                        <input id="photo-input" type="file" accept=".jpg,.jpeg,.png" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role-input">Роль</label>
+                        <select id="role-input">
+                            <option value="1">Студент</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="password-input">Пароль (необязательно)</label>
+                        <input id="password-input" type="text" placeholder="Оставьте пустым, если не нужен">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">📤 Добавить пользователя</button>
+            </form>
+
+            <div id="add-status" class="status-msg info" style="margin-top:16px">
+                Ожидание загрузки.
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ Logs Page ════ -->
+    <div class="page-section" id="page-logs">
+        <h1 class="page-title">Журнал посещений</h1>
+        <p class="page-subtitle">Все события входа и выхода</p>
+
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+                <div class="card-title" style="margin-bottom:0">📋 Логи</div>
+                <div class="btn-group">
+                    <button id="refresh-logs-btn" class="btn btn-secondary btn-sm">🔄 Обновить</button>
+                    <a href="/logs/export" id="export-csv-btn" class="btn btn-secondary btn-sm" target="_blank">📥 Экспорт CSV</a>
+                </div>
+            </div>
+
+            <div class="filters-row">
+                <div class="form-group">
+                    <label for="log-search">Поиск</label>
+                    <input id="log-search" type="text" placeholder="Поиск по ФИО или ИИН...">
+                </div>
+                <div class="form-group">
+                    <label for="log-action-filter">Действие</label>
+                    <select id="log-action-filter">
+                        <option value="">Все</option>
+                        <option value="ВХОД">Вход</option>
+                        <option value="ВЫХОД">Выход</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ИИН</th><th>ФИО</th><th>Действие</th><th>Время</th></tr>
+                    </thead>
+                    <tbody id="logs-table-body">
+                        <tr><td colspan="4" style="color:var(--text-muted)">Нет данных</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ Download Page ════ -->
+    <div class="page-section" id="page-download">
+        <h1 class="page-title">Скачать BioKiry.exe</h1>
+        <p class="page-subtitle">Приложение для биометрической авторизации</p>
+
+        <div class="card download-card">
+            <div class="icon-big">🖥️</div>
+            <h3>BioKiry Desktop Client</h3>
+            <p>
+                Скачайте и установите BioKiry.exe, чтобы входить в систему через биометрию.
+                После скачивания запустите программу один раз вручную.
+            </p>
+            {% if exe_available %}
+            <a href="{{ exe_download_url }}" class="download-link" target="_blank" rel="noopener">
+                ⬇️ Скачать BioKiry.exe
+            </a>
+            {% else %}
+            <div class="status-msg warning">
+                BioKiry.exe пока недоступен для скачивания.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</main>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   BioKiry KSTU Panel — Client-side Logic
+   ═══════════════════════════════════════════════════ */
+
+const $ = (id) => document.getElementById(id);
+
+/* --- DOM refs --- */
+const iinInput = $('iin-input');
+const authPasswordInput = $('password-input-auth');
+const authStatus = $('auth-status');
+const desktopHelp = $('desktop-help');
+const desktopAuthBtn = $('desktop-auth-btn');
+const superadminLoginBtn = $('superadmin-login-btn');
+
+const addForm = $('add-form');
+const photoInput = $('photo-input');
+const roleInput = $('role-input');
+const passwordInput = $('password-input');
+const addStatus = $('add-status');
+
+const refreshUsersBtn = $('refresh-users-btn');
+const refreshLogsBtn = $('refresh-logs-btn');
+const usersTableBody = $('users-table-body');
+const logsTableBody = $('logs-table-body');
+const usersSearch = $('users-search');
+const logSearch = $('log-search');
+const logActionFilter = $('log-action-filter');
+const thActions = $('th-actions');
+const dashLogsBody = $('dash-logs-body');
+
+/* --- State --- */
+let authLevel = 0;
+let authUserId = null;
+let authUserName = '';
+let desktopPollTimer = null;
+let desktopPollDeadline = 0;
+let cachedUsers = [];
+let cachedLogs = [];
+
+/* --- Helpers --- */
+function roleName(level) {
+    if (Number(level) === 1) return 'Студент';
+    if (Number(level) === 2) return 'Преподаватель';
+    if (Number(level) === 3) return 'Суперадмин';
+    return `Уровень ${level}`;
+}
+
+function roleBadge(level) {
+    const n = Number(level);
+    const cls = n === 3 ? 'badge-admin' : n === 2 ? 'badge-teacher' : 'badge-student';
+    return `<span class="badge ${cls}">${roleName(n)}</span>`;
+}
+
+function actionBadge(action) {
+    const cls = action === 'ВЫХОД' ? 'badge-exit' : 'badge-enter';
+    return `<span class="badge ${cls}">${action}</span>`;
+}
+
+function formatTime(ts) {
+    if (!ts) return '';
+    return ts.replace('T', ' ').slice(0, 19);
+}
+
+function setStatus(el, text, cls) {
+    el.textContent = text;
+    el.className = 'status-msg ' + cls;
+}
+
+async function apiFetch(url, options = {}) {
+    return fetch(url, { credentials: 'include', ...options });
+}
+
+/* --- Navigation --- */
+const navItems = document.querySelectorAll('.nav-item[data-page]');
+const pageSections = document.querySelectorAll('.page-section');
+
+function navigateTo(page) {
+    navItems.forEach(n => n.classList.remove('active'));
+    pageSections.forEach(s => s.classList.remove('active'));
+
+    const navItem = document.querySelector(`.nav-item[data-page="${page}"]`);
+    const section = $('page-' + page);
+
+    if (navItem) navItem.classList.add('active');
+    if (section) section.classList.add('active');
+
+    // Close mobile sidebar
+    $('sidebar').classList.remove('open');
+    $('sidebar-overlay').classList.remove('active');
+}
+
+navItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const page = item.dataset.page;
+        if (item.classList.contains('locked') && authLevel < 2) return;
+        navigateTo(page);
+
+        if (page === 'dashboard') loadDashboard();
+        if (page === 'users') loadUsers();
+        if (page === 'logs') loadLogs();
+    });
+});
+
+/* --- Mobile sidebar --- */
+$('sidebar-toggle').addEventListener('click', () => {
+    $('sidebar').classList.add('open');
+    $('sidebar-overlay').classList.add('active');
+});
+$('sidebar-overlay').addEventListener('click', () => {
+    $('sidebar').classList.remove('open');
+    $('sidebar-overlay').classList.remove('active');
+});
+
+/* --- Unlock UI --- */
+function unlockUI() {
+    document.querySelectorAll('.nav-item.locked').forEach(el => el.classList.remove('locked'));
+    $('sidebar-footer').style.display = 'block';
+    $('user-display-name').textContent = authUserName || '—';
+    $('user-display-role').textContent = roleName(authLevel);
+    $('user-avatar').textContent = (authUserName || '?')[0].toUpperCase();
+
+    if (authLevel >= 3) {
+        roleInput.innerHTML = '<option value="1">Студент</option><option value="2">Преподаватель</option>';
+        thActions.classList.remove('hidden');
+    } else {
+        roleInput.innerHTML = '<option value="1">Студент</option>';
+        thActions.classList.add('hidden');
+    }
+}
+
+function lockUI() {
+    document.querySelectorAll('.nav-item[data-page]').forEach(el => {
+        if (el.dataset.page !== 'auth') el.classList.add('locked');
+    });
+    $('sidebar-footer').style.display = 'none';
+    thActions.classList.add('hidden');
+    navigateTo('auth');
+}
+
+/* --- Desktop auth polling --- */
+function stopDesktopPolling() {
+    if (desktopPollTimer) { clearInterval(desktopPollTimer); desktopPollTimer = null; }
+    desktopPollDeadline = 0;
+}
+
+function openDesktopApp(launchUrl) {
+    desktopHelp.classList.add('hidden');
+    try {
+        const a = document.createElement('a');
+        a.href = launchUrl; a.style.display = 'none';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => { try { window.location.href = launchUrl; } catch{} }, 200);
+    } catch {}
+    setTimeout(() => { if (desktopPollTimer) desktopHelp.classList.remove('hidden'); }, 1800);
+}
+
+async function finalizeDesktopAuth(code) {
+    const response = await apiFetch('/auth/desktop/finalize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+    });
+    const data = await response.json();
+    if (!response.ok || data.status !== 'SUCCESS') throw new Error(data.message || 'Ошибка завершения');
+    await applyAuthorizedState(data);
+}
+
+async function startDesktopPolling(code, expiresInSeconds) {
+    stopDesktopPolling();
+    desktopPollDeadline = Date.now() + expiresInSeconds * 1000;
+    desktopPollTimer = setInterval(async () => {
+        if (Date.now() > desktopPollDeadline) {
+            stopDesktopPolling();
+            setStatus(authStatus, 'Время ожидания истекло. Повторите вход.', 'error');
+            return;
+        }
+        try {
+            const response = await apiFetch(`/auth/desktop/status/${encodeURIComponent(code)}`, { method: 'GET' });
+            const data = await response.json();
+            if (data.status === 'PENDING') return;
+            if (data.status === 'APPROVED') {
+                stopDesktopPolling();
+                setStatus(authStatus, 'BioKiry.exe подтвердил. Завершаю вход...', 'info');
+                await finalizeDesktopAuth(code);
+                return;
+            }
+            stopDesktopPolling();
+            setStatus(authStatus, data.message || 'Отклонено.', 'error');
+        } catch {
+            if (Date.now() > desktopPollDeadline) {
+                stopDesktopPolling();
+                setStatus(authStatus, 'Время ожидания истекло.', 'error');
+            }
+        }
+    }, 2000);
+}
+
+/* --- Auth actions --- */
+async function applyAuthorizedState(data) {
+    authLevel = Number(data.access_level);
+    authUserId = Number(data.user_id);
+    authUserName = data.name || '';
+    desktopHelp.classList.add('hidden');
+    setStatus(authStatus, `✅ Доступ разрешен: ${data.name}`, 'success');
+    unlockUI();
+    navigateTo('dashboard');
+    await loadDashboard();
+}
+
+desktopAuthBtn.addEventListener('click', async () => {
+    const iin = iinInput.value.trim();
+    authLevel = 0; authUserId = null; lockUI(); stopDesktopPolling();
+    if (!/^\d{12}$/.test(iin)) { setStatus(authStatus, 'ИИН должен содержать 12 цифр.', 'error'); return; }
+    setStatus(authStatus, 'Запрос к серверу...', 'info');
+    try {
+        const response = await apiFetch('/auth/desktop/start', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ iin })
+        });
+        const data = await response.json();
+        if (!response.ok || data.status !== 'PENDING') {
+            setStatus(authStatus, data.message || 'Ошибка.', 'error'); return;
+        }
+        setStatus(authStatus, 'Ожидание BioKiry.exe...', 'info');
+        openDesktopApp(data.launch_url);
+        await startDesktopPolling(data.code, Number(data.expires_in || 180));
+    } catch { setStatus(authStatus, 'Ошибка соединения.', 'error'); }
+});
+
+superadminLoginBtn.addEventListener('click', async () => {
+    const iin = iinInput.value.trim();
+    const password = authPasswordInput.value.trim();
+    authLevel = 0; authUserId = null; lockUI(); stopDesktopPolling();
+    if (!/^\d{12}$/.test(iin)) { setStatus(authStatus, 'ИИН должен содержать 12 цифр.', 'error'); return; }
+    if (!password) { setStatus(authStatus, 'Введите пароль.', 'error'); return; }
+    setStatus(authStatus, 'Проверка...', 'info');
+    try {
+        const response = await apiFetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ iin, password })
+        });
+        const data = await response.json();
+        if (!response.ok || data.status !== 'SUCCESS') {
+            setStatus(authStatus, data.message || 'Ошибка авторизации.', 'error'); return;
+        }
+        await applyAuthorizedState(data);
+    } catch { setStatus(authStatus, 'Ошибка соединения.', 'error'); }
+});
+
+/* --- Logout --- */
+async function doLogout() {
+    stopDesktopPolling();
+    try { await apiFetch('/auth/logout', { method: 'POST' }); } catch {}
+    authLevel = 0; authUserId = null; authUserName = '';
+    lockUI();
+    setStatus(authStatus, 'Выход выполнен.', 'info');
+    setStatus(addStatus, 'Ожидание загрузки.', 'info');
+}
+
+/* Add logout nav item dynamically */
+const logoutNav = document.createElement('div');
+logoutNav.className = 'nav-item';
+logoutNav.innerHTML = '<span class="nav-icon">🚪</span> Выйти';
+logoutNav.style.marginTop = 'auto';
+logoutNav.addEventListener('click', doLogout);
+document.querySelector('.sidebar-nav').appendChild(logoutNav);
+
+/* --- Dashboard --- */
+async function loadDashboard() {
+    try {
+        const [usersRes, logsRes] = await Promise.all([
+            apiFetch('/users', { method: 'GET' }),
+            apiFetch('/logs', { method: 'GET' })
+        ]);
+        const usersData = await usersRes.json();
+        const logsData = await logsRes.json();
+
+        const users = usersData.users || [];
+        const logs = logsData.logs || [];
+
+        $('stat-users').textContent = users.length;
+
+        const today = new Date().toISOString().slice(0, 10);
+        const todayLogs = logs.filter(l => (l.timestamp || '').startsWith(today));
+        $('stat-logs-today').textContent = todayLogs.length;
+        $('stat-entries').textContent = todayLogs.filter(l => l.action === 'ВХОД').length;
+        $('stat-exits').textContent = todayLogs.filter(l => l.action === 'ВЫХОД').length;
+
+        const recentLogs = logs.slice(0, 8);
+        if (recentLogs.length) {
+            dashLogsBody.innerHTML = recentLogs.map(l => `
+                <tr>
+                    <td>${l.iin || ''}</td>
+                    <td>${l.name || ''}</td>
+                    <td>${actionBadge(l.action || '')}</td>
+                    <td>${formatTime(l.timestamp)}</td>
+                </tr>
+            `).join('');
+        } else {
+            dashLogsBody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted)">Нет данных</td></tr>';
+        }
+    } catch {
+        dashLogsBody.innerHTML = '<tr><td colspan="4" style="color:var(--red)">Ошибка загрузки</td></tr>';
+    }
+}
+
+/* --- Users --- */
+async function loadUsers() {
+    usersTableBody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted)">Загрузка...</td></tr>';
+    try {
+        const response = await apiFetch('/users', { method: 'GET' });
+        const data = await response.json();
+        if (!response.ok || data.status !== 'SUCCESS') {
+            usersTableBody.innerHTML = `<tr><td colspan="6" style="color:var(--red)">${data.message || 'Ошибка'}</td></tr>`;
+            return;
+        }
+        cachedUsers = data.users || [];
+        renderUsers(cachedUsers);
+    } catch {
+        usersTableBody.innerHTML = '<tr><td colspan="6" style="color:var(--red)">Ошибка соединения</td></tr>';
+    }
+}
+
+function renderUsers(users) {
+    if (!users.length) {
+        usersTableBody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted)">Пользователи не найдены</td></tr>';
+        return;
+    }
+    usersTableBody.innerHTML = users.map(u => `
+        <tr>
+            <td>${u.id ?? ''}</td>
+            <td>${u.iin ?? ''}</td>
+            <td>${u.name ?? ''}</td>
+            <td>${roleBadge(u.access_level)}</td>
+            <td>${formatTime(u.created_at)}</td>
+            ${authLevel >= 3 ? `<td><button class="btn btn-danger btn-sm" onclick="deleteUserById(${u.id})">🗑️</button></td>` : ''}
+        </tr>
+    `).join('');
+}
+
+usersSearch.addEventListener('input', () => {
+    const q = usersSearch.value.toLowerCase().trim();
+    if (!q) { renderUsers(cachedUsers); return; }
+    renderUsers(cachedUsers.filter(u =>
+        (u.name || '').toLowerCase().includes(q) ||
+        (u.iin || '').includes(q)
+    ));
+});
+
+async function deleteUserById(userId) {
+    if (authUserId && userId === authUserId) { alert('Нельзя удалить себя.'); return; }
+    if (!confirm('Удалить пользователя?')) return;
+    try {
+        const response = await apiFetch(`/users/${userId}`, { method: 'DELETE' });
+        const data = await response.json();
+        if (response.ok) { await loadUsers(); }
+        else { alert(data.message || 'Ошибка удаления'); }
+    } catch { alert('Ошибка соединения'); }
+}
+window.deleteUserById = deleteUserById;
+
+/* --- Logs --- */
+async function loadLogs() {
+    logsTableBody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted)">Загрузка...</td></tr>';
+    try {
+        const response = await apiFetch('/logs', { method: 'GET' });
+        const data = await response.json();
+        if (!response.ok || data.status !== 'SUCCESS') {
+            logsTableBody.innerHTML = `<tr><td colspan="4" style="color:var(--red)">${data.message || 'Ошибка'}</td></tr>`;
+            return;
+        }
+        cachedLogs = data.logs || [];
+        renderLogs(cachedLogs);
+    } catch {
+        logsTableBody.innerHTML = '<tr><td colspan="4" style="color:var(--red)">Ошибка соединения</td></tr>';
+    }
+}
+
+function renderLogs(logs) {
+    if (!logs.length) {
+        logsTableBody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted)">Логи не найдены</td></tr>';
+        return;
+    }
+    logsTableBody.innerHTML = logs.map(l => `
+        <tr>
+            <td>${l.iin ?? ''}</td>
+            <td>${l.name ?? ''}</td>
+            <td>${actionBadge(l.action || '')}</td>
+            <td>${formatTime(l.timestamp)}</td>
+        </tr>
+    `).join('');
+}
+
+function filterLogs() {
+    const q = logSearch.value.toLowerCase().trim();
+    const action = logActionFilter.value;
+    let filtered = cachedLogs;
+    if (q) filtered = filtered.filter(l =>
+        (l.name || '').toLowerCase().includes(q) ||
+        (l.iin || '').includes(q)
+    );
+    if (action) filtered = filtered.filter(l => l.action === action);
+    renderLogs(filtered);
+}
+
+logSearch.addEventListener('input', filterLogs);
+logActionFilter.addEventListener('change', filterLogs);
+
+/* --- Add user --- */
+addForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (authLevel < 2) { setStatus(addStatus, 'Сначала авторизуйтесь.', 'error'); return; }
+    if (!photoInput.files || !photoInput.files[0]) { setStatus(addStatus, 'Выберите фото.', 'error'); return; }
+
+    const formData = new FormData();
+    formData.append('photo', photoInput.files[0]);
+    formData.append('access_level', roleInput.value);
+    if (passwordInput.value.trim()) formData.append('password', passwordInput.value.trim());
+
+    setStatus(addStatus, 'Загрузка и обработка фото...', 'info');
+
+    try {
+        const response = await apiFetch('/users/add-photo', { method: 'POST', body: formData });
+        const data = await response.json();
+        if (data.status === 'USER_ADDED') {
+            setStatus(addStatus, data.message || 'Пользователь добавлен!', 'success');
+            addForm.reset();
+            if (authLevel >= 3) await loadUsers();
+        } else {
+            setStatus(addStatus, data.message || 'Ошибка добавления.', 'error');
+        }
+    } catch { setStatus(addStatus, 'Ошибка соединения.', 'error'); }
+});
+
+/* --- Refresh buttons --- */
+refreshUsersBtn.addEventListener('click', loadUsers);
+refreshLogsBtn.addEventListener('click', loadLogs);
+
+/* --- Session restore --- */
+async function loadCurrentSession() {
+    try {
+        const response = await apiFetch('/auth/me', { method: 'GET' });
+        const data = await response.json();
+        if (response.ok && data.status === 'SUCCESS' && Number(data.access_level) >= 2) {
+            await applyAuthorizedState(data);
+        }
+    } catch {}
+}
+
+loadCurrentSession();
+</script>
+
+</body>
+</html>
