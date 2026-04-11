@@ -26,7 +26,7 @@ BIOKIRY_EXE_URL = os.getenv("BIOKIRY_EXE_URL", "").strip()
 # Superadmin
 SUPERADMIN_IIN = os.getenv("SUPERADMIN_IIN", "000000000000")
 SUPERADMIN_NAME = os.getenv("SUPERADMIN_NAME", "Суперадмин")
-SUPERADMIN_PASSWORD = os.getenv("SUPERADMIN_PASSWORD", "admin123")
+SUPERADMIN_PASSWORD = os.getenv("SUPERADMIN_PASSWORD", "admin123").strip()
 
 # Biometrics
 FACE_DISTANCE_THRESHOLD = float(os.getenv("FACE_DISTANCE_THRESHOLD", "0.6"))
