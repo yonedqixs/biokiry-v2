@@ -32,7 +32,7 @@
       - key: DESKTOP_AUTH_TTL_SECONDS
         value: "180"
       - key: BIOKIRY_EXE_URL
-        sync: "https://github.com/yonedqixs/biokiry-v2/releases/download/v1/BioKiry.exe"
+        value: "https://github.com/yonedqixs/biokiry-v2/releases/download/v1/BioKiry.exe"
 
 databases:
   - name: kstubiokiry-db
