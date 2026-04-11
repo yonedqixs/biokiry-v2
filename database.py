@@ -70,33 +70,34 @@ def init_db():
     conn.close()
     print("✅ Таблицы созданы")
 
-
 def create_superadmin():
     """Создать суперадмина, если его ещё нет."""
     conn = get_connection()
     cursor = conn.cursor()
 
+    password_hash = bcrypt.hashpw(
+        SUPERADMIN_PASSWORD.strip().encode("utf-8"),
+        bcrypt.gensalt()
+    ).decode("utf-8")
+
     cursor.execute("SELECT id FROM users WHERE iin = %s", (SUPERADMIN_IIN,))
 
     if cursor.fetchone() is None:
-        password_hash = bcrypt.hashpw(
-            SUPERADMIN_PASSWORD.encode("utf-8"),
-            bcrypt.gensalt()
-        ).decode("utf-8")
-
         cursor.execute(
             """INSERT INTO users (iin, name, password_hash, encoding, access_level)
                VALUES (%s, %s, %s, NULL, 3)""",
             (SUPERADMIN_IIN, SUPERADMIN_NAME, password_hash)
         )
-
-        conn.commit()
         print(f"✅ Суперадмин создан: {SUPERADMIN_NAME} (ИИН: {SUPERADMIN_IIN})")
     else:
-        print("ℹ️  Суперадмин уже существует")
+        cursor.execute(
+            "UPDATE users SET password_hash = %s, name = %s WHERE iin = %s",
+            (password_hash, SUPERADMIN_NAME, SUPERADMIN_IIN)
+        )
+        print("ℹ️  Суперадмин обновлён")
 
+    conn.commit()
     conn.close()
-
 
 # ═══════════════════════════════════════════════════════════════
 #  Пользователи
