@@ -20,7 +20,7 @@
       - key: SUPERADMIN_NAME
         value: "Superadmin"
       - key: SUPERADMIN_PASSWORD
-        value: "kstubiokiry1802"
+        sync: false
       - key: SESSION_LIFETIME_HOURS
         value: "24"
       - key: FACE_DISTANCE_THRESHOLD
